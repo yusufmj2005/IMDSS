@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Electron build output
+dist-electron/
+
+# Python / Backend
+backend/dist/
+backend/build/
+backend/__pycache__/
+backend/*.spec
+backend/venv/
+
+# Frontend
+frontend/dist/

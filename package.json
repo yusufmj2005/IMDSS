@@ -1,0 +1,89 @@
+{
+  "name": "equipment-failure-tracker",
+  "version": "2.0.0",
+  "description": "Hospital Equipment Failure Tracker — Desktop App with AI Analysis",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "ELECTRON_RUN_AS_NODE= NODE_ENV=development electron .",
+    "dev:win": "node scripts/start-electron.js",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && python build_backend.py",
+    "build:app": "npm run build:frontend && npm run build:backend && electron-builder",
+    "build:win": "npm run build:frontend && npm run build:backend && electron-builder --win",
+    "build:mac": "npm run build:frontend && npm run build:backend && electron-builder --mac",
+    "build:linux": "npm run build:frontend && npm run build:backend && electron-builder --linux",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt"
+  },
+  "keywords": [
+    "equipment",
+    "tracker",
+    "hospital",
+    "medical",
+    "AI",
+    "biomedical"
+  ],
+  "author": "Alpixe Corp",
+  "license": "MIT",
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^41.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.hospital.equipment-tracker",
+    "productName": "Equipment Failure Tracker",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "desktop/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "frontend/dist",
+        "to": "frontend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "backend/dist",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png",
+      "publisherName": "Alpixe Corp"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.medical"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Office"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Equipment Failure Tracker"
+    }
+  }
+}

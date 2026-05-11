@@ -1,0 +1,26 @@
+import PyInstaller.__main__
+
+PyInstaller.__main__.run([
+    'run.py',
+    '--onefile',
+    '--name=backend',
+    '--hidden-import=sqlalchemy.sql.default_comparator',
+    '--hidden-import=uvicorn.logging',
+    '--hidden-import=uvicorn.loops',
+    '--hidden-import=uvicorn.loops.auto',
+    '--hidden-import=uvicorn.protocols',
+    '--hidden-import=uvicorn.protocols.http',
+    '--hidden-import=uvicorn.protocols.http.auto',
+    '--hidden-import=uvicorn.protocols.websockets',
+    '--hidden-import=uvicorn.protocols.websockets.auto',
+    '--hidden-import=uvicorn.lifespan',
+    '--hidden-import=uvicorn.lifespan.on',
+    '--hidden-import=uvicorn.lifespan.off',
+    '--exclude-module=PyQt5',
+    '--exclude-module=PyQt6',
+    '--exclude-module=PySide6',
+    '--exclude-module=PySide2',
+    '--exclude-module=matplotlib',
+    '--exclude-module=IPython',
+    '--exclude-module=tkinter',
+])
